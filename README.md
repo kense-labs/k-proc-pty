@@ -1,6 +1,6 @@
 # k-proc-pty
 
-K0132 · 伪终端控制 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0132 · 伪终端控制 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 纯 K 伪终端窗口与行规程状态机（无 FFI），校验打开状态与行列尺寸(1..512)，尺寸变更时递增 WINCH 代号，非法尺寸保持原几何不变。
 
@@ -11,7 +11,7 @@ K0132 · 伪终端控制 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import proc_pty;`：
 
 ```sh
-k add kense-labs/k-proc-pty --version "^0.1.0"
+k add kense-labs/k-proc-pty --version "^0.1.1"
 k lock
 k audit
 ```
