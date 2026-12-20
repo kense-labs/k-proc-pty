@@ -1,6 +1,6 @@
 namespace proc_pty;
 import std;
-import .internal.core;
+import .internal.proc_pty_core;
 
 struct PtySession {
     open:      bool = true,
@@ -35,7 +35,7 @@ fn resize_pty(s: PtySession&, rows: i64, cols: i64) -> i64 {
 fn format_output(s: PtySession&, data: const u8[:], out: u8[>..]&) -> i64 {
     if !s.open { return 1; }
     if s.canonical {
-        core::line_encode_crlf(data, out);
+        proc_pty_core::line_encode_crlf(data, out);
     } else {
         out.append(data);
     }

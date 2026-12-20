@@ -1,6 +1,6 @@
 package {
     name = "proc_pty"
-    version = "0.1.0"
+    version = "0.1.1"
     license = "MIT"
     edition = "2026"
     description = "K0132 K 伪终端控制 (基础库 / 进程管理)"

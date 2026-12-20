@@ -1,4 +1,4 @@
-namespace core;
+namespace proc_pty_core;
 import std;
 
 fn line_encode_crlf(src: const u8[:], out: u8[>..]&) {
