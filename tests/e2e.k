@@ -19,5 +19,11 @@ fn main() {
     // 03: isolated session replay
     var p2 = proc_pty::PtySession { .. };
     assert(proc_pty::resize_pty(p2, 1, 1) == 0 && p2.rows == 1 && p2.cols == 1);
+
+    // 04: raw non-canonical output passes bytes unmodified & ok diagnostic
+    var raw_p = proc_pty::PtySession { canonical: false, .. };
+    var raw_out: u8[>..] = [];
+    assert(proc_pty::format_output(raw_p, "hi\n", raw_out) == 0 && raw_out[..] == "hi\n");
+    assert(proc_pty::pty_diagnostic(0) == "ok");
     print("E2E OK");
 }
