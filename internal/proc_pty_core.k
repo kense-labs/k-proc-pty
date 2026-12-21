@@ -1,7 +1,7 @@
 namespace proc_pty_core;
 import std;
 
-fn line_encode_crlf(src: const u8[:], out: u8[>..]&) {
+inline fn line_encode_crlf(src: const u8[:], out: u8[>..]&) {
     for i in src.len {
         if src[i] == 10 {
             out.push(13);

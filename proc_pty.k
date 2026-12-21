@@ -11,13 +11,13 @@ struct PtySession {
     winch_seq: i64  = 0,
 }
 
-fn pty_diagnostic(rc: i64) -> const u8[:] {
+inline fn pty_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "pty session closed"; }
     return "pty dimensions out of range 1..512";
 }
 
-fn resize_pty(s: PtySession&, rows: i64, cols: i64) -> i64 {
+inline fn resize_pty(s: PtySession&, rows: i64, cols: i64) -> i64 {
     if !s.open {
         return 1;
     }
@@ -32,7 +32,7 @@ fn resize_pty(s: PtySession&, rows: i64, cols: i64) -> i64 {
     return 0;
 }
 
-fn format_output(s: PtySession&, data: const u8[:], out: u8[>..]&) -> i64 {
+inline fn format_output(s: PtySession&, data: const u8[:], out: u8[>..]&) -> i64 {
     if !s.open { return 1; }
     if s.canonical {
         proc_pty_core::line_encode_crlf(data, out);
@@ -42,6 +42,6 @@ fn format_output(s: PtySession&, data: const u8[:], out: u8[>..]&) -> i64 {
     return 0;
 }
 
-fn close_pty(s: PtySession&) {
+inline fn close_pty(s: PtySession&) {
     s.open = false;
 }
