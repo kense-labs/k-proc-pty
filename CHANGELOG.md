@@ -2,6 +2,12 @@
 
 All notable changes to `k-proc-pty` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.2.0] - 2026-12-21
+
+### Added
+- Added `is_open`, `set_raw_mode`, `set_cooked_mode`, `set_echo`, and `format_input` to complete the `proc_pty` API.
+- Optimized CRLF line encoding to copy spans between newlines in chunks.
+
 ## [0.1.3] - 2026-12-21
 
 ### Performance & Verification

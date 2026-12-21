@@ -3,8 +3,15 @@
 建议导入名为 `proc_pty`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-resize_pty(input, options) -> Result
-pty_diagnostic(error) -> Diagnostic
+is_open(s: PtySession&) -> bool
+set_raw_mode(s: PtySession&) -> i64
+set_cooked_mode(s: PtySession&) -> i64
+set_echo(s: PtySession&, enabled: bool) -> i64
+resize_pty(s: PtySession&, rows: i64, cols: i64) -> i64
+format_output(s: PtySession&, data: const u8[:], out: u8[>..]&) -> i64
+format_input(s: PtySession&, data: const u8[:], out: u8[>..]&) -> i64
+close_pty(s: PtySession&)
+pty_diagnostic(rc: i64) -> const u8[:]
 ```
 
 | 契约 | 含义 |

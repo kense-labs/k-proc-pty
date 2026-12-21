@@ -28,4 +28,18 @@ fn main() {
             }
         }
     }
+    var p = proc_pty::PtySession { .. };
+    var buf: u8[>..] = [];
+    let rc_out = proc_pty::format_output(p, "a\nb\n", buf);
+    law(k, true, rc_out == 0 && proc_pty::is_open(p), buf[..] == "a\r\nb\r\n"); k += 1;
+    buf.clear();
+    let rc_in = proc_pty::format_input(p, "ok\r", buf);
+    law(k, true, rc_in == 0, buf[..] == "ok\r\n"); k += 1;
+    let rc_raw = proc_pty::set_raw_mode(p);
+    buf.clear();
+    let rc_in2 = proc_pty::format_input(p, "x\r", buf);
+    law(k, true, rc_raw == 0 && rc_in2 == 0, !p.echo && !p.canonical && buf.len == 0); k += 1;
+    let rc_ck = proc_pty::set_cooked_mode(p);
+    let rc_ec = proc_pty::set_echo(p, false);
+    law(k, true, rc_ck == 0 && rc_ec == 0, !p.echo && p.canonical); k += 1;
 }
