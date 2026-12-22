@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `5c45474527fd21496bfeee884a6844b4fedd9e0e`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `00fcc02197732d5816e8590130f009cf8f772ae5`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为纯 K 伪终端窗口与行规程状态机（无 FFI），校验打开状态与行列尺寸(1..512)，尺寸变更时递增 WINCH 代号，非法尺寸保持原几何不变。
-- [独立判据及枚举](model.k) 生成 50 个观察值，期望为真的有 4 个，为假的有 46 个。
+- [独立判据及枚举](model.k) 生成 54 个观察值，期望为真的有 8 个，为假的有 46 个。
 - 输入边界为会话开/关状态与目标行列 0..513 的边界组合，验证关闭拒改、合法尺寸更新与相同尺寸不重复触发代号。
-- 契约文件 SHA-256 为 `211efcf6ee184bd92aadf65fd462ed6fc0f16fcf5bd41f7757f2efc32d972793`。
+- 契约文件 SHA-256 为 `24b5fc3c266a6b4dbcd018738fd4d9ee2a6d96392e36183b1dea3103f4174eb6`。
 
 ## 结果
 
 ```text
-states: 99 generated, 50 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=49 Evaluate=49
+states: 107 generated, 54 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=53 Evaluate=53
 VERDICT: PASS
-states: 101 generated, 51 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=50 Evaluate=50
+states: 109 generated, 55 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=54 Evaluate=54
 VERDICT: PASS
 ```
 
