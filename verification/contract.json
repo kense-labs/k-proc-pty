@@ -4,5 +4,12 @@
   "mutant": [
     "if rows < 1 || rows > 512 || cols < 1 || cols > 512",
     "if rows < 0 || rows > 512 || cols < 1 || cols > 512"
-  ]
+  ],
+  "verifiedBounds": {
+    "full": 54,
+    "prefix": 53,
+    "previousFull": 50,
+    "previousSource": "5c45474527fd21496bfeee884a6844b4fedd9e0e",
+    "preservedRowsSha256": "2e5ea8d89539976982a1eb308b1af411c8f39c421c5a4fd5e3b913447b3a5104"
+  }
 }
